@@ -1,157 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>City Cards - E-mail confirmado</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://hqqeajhyjpfpmzvyhybp.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>City Cards | Acesso à conta</title>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #101827, #1f2f46);
-      color: #ffffff;
-      padding: 24px;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .header h1 {
-      margin-bottom: 8px;
-      font-size: 32px;
-    }
-
-    .header p {
-      color: #d7e1f0;
-      font-size: 18px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    .card h2 {
-      margin-top: 0;
-      color: #f6c85f;
-    }
-
-    .card p, .card li {
-      line-height: 1.6;
-      color: #f2f5fa;
-    }
-
-    ul {
-      padding-left: 22px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 13px 20px;
-      background: #f6c85f;
-      color: #101827;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 999px;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 32px;
-      color: #c8d2e0;
-      font-size: 14px;
-    }
-
-    .divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.15);
-      margin: 28px 0;
-    }
+    :root { color-scheme: dark; font: 100%/1.6 system-ui, -apple-system, sans-serif; color: #f8f5eb; background: #071522; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.25rem; background: radial-gradient(ellipse at top, #21354b, #071522 70%); }
+    main { width: 100%; max-width: 29rem; padding: clamp(1.5rem, 6vw, 2.5rem); background: #0c1d2e; border: 1px solid #776131; border-radius: 1.5rem; box-shadow: 0 1.5rem 4rem #0005; }
+    .brand { margin: 0 0 1.75rem; color: #e9c560; font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.25; overflow-wrap: anywhere; }
+    p { margin: 0 0 1.25rem; color: #d1dbe6; }
+    label { display: block; margin: 0 0 .4rem; font-weight: 600; }
+    input[type=password], input[type=text], textarea, select { width: 100%; min-height: 3rem; padding: .75rem; border: 1px solid #73869a; border-radius: .65rem; background: #071522; color: #fff; font: inherit; }
+    input:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #f6d87d; outline-offset: 3px; }
+    .field { margin-bottom: 1rem; }
+    .hint, .stores { font-size: .9rem; color: #b5c4d6; }
+    .account { padding: .75rem; border-radius: .5rem; background: #142d43; overflow-wrap: anywhere; }
+    .toggle { display: flex; align-items: center; gap: .65rem; margin: .75rem 0 1.25rem; font-weight: 400; }
+    .toggle input { width: 1.1rem; height: 1.1rem; accent-color: #e9c560; }
+    button, .button { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: .75rem; padding: .8rem 1rem; background: #e9c560; color: #101827; text-align: center; text-decoration: none; font: inherit; font-weight: 750; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .secondary { margin-top: .75rem; background: transparent; color: #e9c560; border: 1px solid #8a713a; }
+    .error { margin: 1rem 0; padding: .8rem; border: 1px solid #e49b95; border-radius: .65rem; color: #ffcac5; background: #3a1e24; }
+    .stores { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin: 1.75rem 0 0; }
+    .stores a { color: #d5e3f1; }
+    .language { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid #314255; }
+    .language label { font-size: .9rem; color: #b5c4d6; }
+    [hidden] { display: none !important; }
   </style>
 </head>
-
 <body>
-  <div class="container">
-
-    <div class="header">
-      <h1>City Cards</h1>
-      <p>Seu e-mail foi confirmado com sucesso!</p>
+  <main id="auth-page" data-state="loading">
+    <p class="brand">CITY CARDS</p>
+    <h1 id="title">Vamos concluir seu acesso</h1>
+    <p id="description" aria-live="polite">Preparando seu link. Você poderá confirmar sua conta ou escolher uma nova senha aqui.</p>
+    <p id="account" class="account" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <form id="password-form" hidden novalidate>
+      <div class="field">
+        <label for="password" data-i18n="password">Nova senha</label>
+        <input id="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="password-hint">
+      </div>
+      <div class="field">
+        <label for="confirm-password" data-i18n="confirm">Repita a nova senha</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <p id="password-hint" class="hint" data-i18n="hint">Use pelo menos 6 caracteres.</p>
+      <label class="toggle"><input id="show-password" type="checkbox"><span data-i18n="show">Mostrar senhas</span></label>
+      <button id="save-password" type="submit" data-i18n="save">Salvar nova senha</button>
+    </form>
+    <button id="retry" class="secondary" type="button" hidden data-i18n="retry">Tentar novamente</button>
+    <a id="open-app" class="button" href="com.samuellindermann.citycards://login-callback/" hidden data-i18n="open">Abrir City Cards</a>
+    <button id="copy-link" class="secondary" type="button" hidden data-i18n="copy">Copiar link para usar no app</button>
+    <p id="copy-help" class="hint" hidden></p>
+    <textarea id="manual-copy" readonly aria-label="Link para continuar no City Cards" hidden></textarea>
+    <nav class="stores" aria-label="City Cards">
+      <a href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards" rel="noreferrer noopener">Google Play</a>
+      <a href="https://apps.apple.com/app/id6805232478" rel="noreferrer noopener">App Store</a>
+    </nav>
+    <div class="language">
+      <label for="language">Idioma / Language</label>
+      <select id="language">
+        <option value="pt">Português</option><option value="en">English</option>
+        <option value="es">Español</option><option value="de">Deutsch</option>
+        <option value="fr">Français</option><option value="it">Italiano</option>
+        <option value="tr">Türkçe</option>
+      </select>
     </div>
-
-    <div class="card">
-      <h2>Português</h2>
-      <p><strong>Bem-vindo ao City Cards!</strong></p>
-      <p>Sua conta foi ativada com sucesso. Agora você já pode voltar ao aplicativo e fazer login usando o mesmo e-mail e senha cadastrados.</p>
-      <p>No City Cards, você coleciona cartas de cidades, abre pacotes, participa de desafios, faz trocas e evolui sua coleção explorando o mundo de uma forma divertida.</p>
-      <ul>
-        <li>Abra o app City Cards no seu celular.</li>
-        <li>Entre com o e-mail e senha que você acabou de cadastrar.</li>
-        <li>Comece abrindo seus primeiros pacotes.</li>
-        <li>Explore sua coleção, participe dos desafios e acompanhe seu progresso.</li>
-      </ul>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards">Abrir City Cards na Play Store</a>
-    </div>
-
-    <div class="card">
-      <h2>English</h2>
-      <p><strong>Welcome to City Cards!</strong></p>
-      <p>Your account has been successfully activated. You can now return to the app and log in using the same email and password you registered.</p>
-      <p>In City Cards, you collect city cards, open packs, join challenges, trade cards, and grow your collection while exploring the world in a fun way.</p>
-      <ul>
-        <li>Open the City Cards app on your phone.</li>
-        <li>Log in with the email and password you just registered.</li>
-        <li>Start by opening your first packs.</li>
-        <li>Explore your collection, join challenges, and follow your progress.</li>
-      </ul>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards">Open City Cards on Google Play</a>
-    </div>
-
-    <div class="card">
-      <h2>Español</h2>
-      <p><strong>¡Bienvenido a City Cards!</strong></p>
-      <p>Tu cuenta fue activada correctamente. Ahora puedes volver a la aplicación e iniciar sesión con el mismo correo electrónico y contraseña que registraste.</p>
-      <p>En City Cards, coleccionas cartas de ciudades, abres paquetes, participas en desafíos, haces intercambios y haces crecer tu colección explorando el mundo de una forma divertida.</p>
-      <ul>
-        <li>Abre la app City Cards en tu celular.</li>
-        <li>Inicia sesión con el correo electrónico y la contraseña que acabas de registrar.</li>
-        <li>Comienza abriendo tus primeros paquetes.</li>
-        <li>Explora tu colección, participa en desafíos y sigue tu progreso.</li>
-      </ul>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards">Abrir City Cards en Google Play</a>
-    </div>
-
-    <div class="card">
-      <h2>Deutsch</h2>
-      <p><strong>Willkommen bei City Cards!</strong></p>
-      <p>Dein Konto wurde erfolgreich aktiviert. Du kannst jetzt zur App zurückkehren und dich mit derselben E-Mail-Adresse und demselben Passwort anmelden.</p>
-      <p>In City Cards sammelst du Städtekarten, öffnest Packs, nimmst an Herausforderungen teil, tauschst Karten und erweiterst deine Sammlung, während du die Welt spielerisch entdeckst.</p>
-      <ul>
-        <li>Öffne die City Cards App auf deinem Smartphone.</li>
-        <li>Melde dich mit der E-Mail-Adresse und dem Passwort an, die du gerade registriert hast.</li>
-        <li>Beginne damit, deine ersten Packs zu öffnen.</li>
-        <li>Entdecke deine Sammlung, nimm an Herausforderungen teil und verfolge deinen Fortschritt.</li>
-      </ul>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards">City Cards bei Google Play öffnen</a>
-    </div>
-
-    <div class="footer">
-      City Cards © 2026<br />
-      Obrigado por jogar!
-    </div>
-
-  </div>
+    <noscript><p>Ative o JavaScript para redefinir sua senha. Você também pode voltar ao City Cards e solicitar outro link em “Esqueci minha senha”.</p></noscript>
+  </main>
+  <script type="module" src="./auth-return.mjs"></script>
 </body>
 </html>
