@@ -16,7 +16,7 @@
     h1 { margin: 0 0 .75rem; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.25; overflow-wrap: anywhere; }
     p { margin: 0 0 1.25rem; color: #d1dbe6; }
     label { display: block; margin: 0 0 .4rem; font-weight: 600; }
-    input[type=password], input[type=text], textarea, select { width: 100%; min-height: 3rem; padding: .75rem; border: 1px solid #73869a; border-radius: .65rem; background: #071522; color: #fff; font: inherit; }
+    input[type=password], input[type=text], select { width: 100%; min-height: 3rem; padding: .75rem; border: 1px solid #73869a; border-radius: .65rem; background: #071522; color: #fff; font: inherit; }
     input:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #f6d87d; outline-offset: 3px; }
     .field { margin-bottom: 1rem; }
     .hint, .stores { font-size: .9rem; color: #b5c4d6; }
@@ -56,9 +56,6 @@
     </form>
     <button id="retry" class="secondary" type="button" hidden data-i18n="retry">Tentar novamente</button>
     <a id="open-app" class="button" href="com.samuellindermann.citycards://login-callback/" hidden data-i18n="open">Abrir City Cards</a>
-    <button id="copy-link" class="secondary" type="button" hidden data-i18n="copy">Copiar link para usar no app</button>
-    <p id="copy-help" class="hint" hidden></p>
-    <textarea id="manual-copy" readonly aria-label="Link para continuar no City Cards" hidden></textarea>
     <nav class="stores" aria-label="City Cards">
       <a href="https://play.google.com/store/apps/details?id=com.samuellindermann.citycards" rel="noreferrer noopener">Google Play</a>
       <a href="https://apps.apple.com/app/id6805232478" rel="noreferrer noopener">App Store</a>
@@ -74,6 +71,6 @@
     </div>
     <noscript><p>Ative o JavaScript para redefinir sua senha. Você também pode voltar ao City Cards e solicitar outro link em “Esqueci minha senha”.</p></noscript>
   </main>
-  <script type="module" src="./auth-return.mjs"></script>
+  <script type="module" src="./auth-return.mjs?v=2"></script>
 </body>
 </html>
